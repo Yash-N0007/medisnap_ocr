@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="card p-4">
+    <h2 class="mb-4">Upload a Medicine Box Image</h2>
+    <form method="post" enctype="multipart/form-data" id="uploadForm">
+      <div class="mb-3">
+        <input type="file" class="form-control" name="image" accept="image/*" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Select Output Language</label>
+        <select class="form-select" name="language" required>
+          <option value="en">English</option>
+          <option value="hi">Hindi</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary">Upload</button>
+    </form>
+
+    <!-- Loader Message -->
+    <div id="loadingMessage" class="text-center mt-4" style="display: none;">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <p class="mt-2">Processing image, extracting data... Please wait ⏳</p>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const form = document.getElementById("uploadForm");
+  const loader = document.getElementById("loadingMessage");
+
+  form.addEventListener("submit", () => {
+    loader.style.display = "block";
+  });
+</script>
+{% endblock %}

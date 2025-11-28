@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4">
+  <h2>Medicine Information</h2>
+  <div class="mt-3" style="white-space: pre-wrap;">{{ info|safe }}</div>
+
+  <h2 class="mt-4">OCR Visual</h2>
+  <img src="data:image/jpeg;base64,{{ image }}" class="img-fluid rounded shadow-sm" />
+
+  <div class="mt-4 d-flex gap-3 flex-wrap">
+    <a href="/" class="btn btn-outline-secondary">Upload Another</a>
+    <a href="/download_pdf?info={{ info | urlencode }}" class="btn btn-success">Download PDF</a>
+    <a href="/download_ocr_image" class="btn btn-info">Download Image</a>
+  </div>
+</div>
+{% endblock %}

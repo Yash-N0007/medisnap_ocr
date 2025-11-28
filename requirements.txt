@@ -1,0 +1,7 @@
+Flask
+opencv-python
+numpy
+easyocr
+google-generativeai
+markdown
+requests
